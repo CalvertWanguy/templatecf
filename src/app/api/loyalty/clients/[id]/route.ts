@@ -1,4 +1,4 @@
-import { getAdmin } from "@/lib/admin-session";
+import { authClient, getAdmin } from "@/lib/admin-session";
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
@@ -90,12 +90,32 @@ export async function PATCH(
 }
 
 export async function DELETE(
-  _request: NextRequest,
+  request: NextRequest,
   context: { params: Promise<{ id: string }> },
 ) {
   const admin = await getAdmin();
   if (!admin) return NextResponse.json({ error: "Accès réservé au CMS." }, { status: 401 });
+  if (!request.headers.get("content-type")?.startsWith("application/json")) {
+    return NextResponse.json({ error: "Le mot de passe administrateur est requis." }, { status: 400 });
+  }
+
+  const body = await request.json().catch(() => null);
+  if (typeof body?.password !== "string" || !body.password || !admin.email) {
+    return NextResponse.json({ error: "Le mot de passe administrateur est requis." }, { status: 400 });
+  }
+
   try {
+    const { data: verification, error: authError } = await authClient().auth.signInWithPassword({
+      email: admin.email,
+      password: body.password,
+    });
+    if (authError?.status === 429) {
+      return NextResponse.json({ error: "Trop de tentatives. Réessayez dans un instant." }, { status: 429 });
+    }
+    if (authError || verification.user?.id !== admin.id || !verification.session) {
+      return NextResponse.json({ error: "Impossible de confirmer le mot de passe administrateur." }, { status: 403 });
+    }
+
     const { id } = await context.params;
     const { data, error } = await getSupabaseAdmin()
       .from("loyalty_clients")

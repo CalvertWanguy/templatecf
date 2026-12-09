@@ -2,6 +2,7 @@
 
 import PageBreadCrumb from "@/components/common/PageBreadCrumb";
 import { formatManualCardCode, parseManualCardCode } from "@/lib/manual-card-code";
+import DeleteLoyaltyClientDialog from "@/components/loyalty/DeleteLoyaltyClientDialog";
 import QrCodeCanvas from "@/components/loyalty/QrCodeCanvas";
 import type { LoyaltyClient, LoyaltySettings, LoyaltyStamp } from "@/types/loyalty";
 import {
@@ -78,7 +79,7 @@ export default function LoyaltyClientsPage() {
   const [profileStamps, setProfileStamps] = useState<LoyaltyStamp[]>([]);
   const [profileLoading, setProfileLoading] = useState(false);
   const [stampBusyId, setStampBusyId] = useState<string | null>(null);
-  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [clientToDelete, setClientToDelete] = useState<LoyaltyClient | null>(null);
   const [birthdayDraft, setBirthdayDraft] = useState("");
   const [sendingBirthday, setSendingBirthday] = useState(false);
   const [birthdayFeedback, setBirthdayFeedback] = useState<string | null>(null);
@@ -116,7 +117,6 @@ export default function LoyaltyClientsPage() {
     async (client: LoyaltyClient) => {
       setSelectedClient(client);
       setBirthdayFeedback(null);
-      setConfirmDeleteId(null);
       setBirthdayDraft(
         settings?.birthday_message
           ? formatBirthdayText(settings.birthday_message, client)
@@ -260,16 +260,10 @@ export default function LoyaltyClientsPage() {
     }
   };
 
-  const handleDeleteClient = async (clientId: string) => {
-    try {
-      const res = await fetch(`/api/loyalty/clients/${clientId}`, { method: "DELETE" });
-      if (!res.ok) throw new Error("Erreur suppression");
-      setClients((prev) => prev.filter((c) => c.id !== clientId));
-      if (selectedClient?.id === clientId) setSelectedClient(null);
-      setConfirmDeleteId(null);
-    } catch (err) {
-      console.error(err);
-    }
+  const removeDeletedClient = (clientId: string) => {
+    setClients((prev) => prev.filter((c) => c.id !== clientId));
+    setSelectedClient((previous) => previous?.id === clientId ? null : previous);
+    setClientToDelete(null);
   };
 
   const handleSendBirthday = async (via: "email" | "whatsapp") => {
@@ -527,33 +521,14 @@ export default function LoyaltyClientsPage() {
                     Profil
                   </button>
 
-                  {confirmDeleteId === client.id ? (
-                    <div className="flex items-center gap-1">
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteClient(client.id)}
-                        className="rounded-xl bg-error-600 px-2.5 py-2 text-xs font-medium text-white hover:bg-error-700"
-                      >
-                        Confirmer
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setConfirmDeleteId(null)}
-                        className="rounded-xl border border-gray-200 px-2 py-2 text-xs text-gray-500"
-                      >
-                        Annuler
-                      </button>
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setConfirmDeleteId(client.id)}
-                      aria-label="Supprimer le client"
-                      className="grid size-11 place-items-center rounded-xl border border-error-200 text-error-600 transition hover:bg-error-50"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => setClientToDelete(client)}
+                    aria-label="Supprimer le client"
+                    className="grid size-11 place-items-center rounded-xl border border-error-200 text-error-600 transition hover:bg-error-50"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
                 </div>
               </div>
             );
@@ -921,7 +896,7 @@ export default function LoyaltyClientsPage() {
                   </a>
                   <button
                     type="button"
-                    onClick={() => handleDeleteClient(selectedClient.id)}
+                    onClick={() => setClientToDelete(selectedClient)}
                     className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-error-200 px-3 py-2 text-xs font-medium text-error-600 hover:bg-error-50"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -932,6 +907,13 @@ export default function LoyaltyClientsPage() {
             </div>
           </div>
         </div>
+      )}
+      {clientToDelete && (
+        <DeleteLoyaltyClientDialog
+          client={clientToDelete}
+          onCancel={() => setClientToDelete(null)}
+          onDeleted={removeDeletedClient}
+        />
       )}
     </div>
   );
