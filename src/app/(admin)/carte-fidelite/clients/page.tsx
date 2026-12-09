@@ -416,8 +416,8 @@ export default function LoyaltyClientsPage() {
               >
                 <div>
                   {/* Header Card */}
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
                       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-sm font-bold text-brand-600">
                         {client.first_name.charAt(0).toUpperCase()}
                         {client.last_name.charAt(0).toUpperCase()}
@@ -497,7 +497,7 @@ export default function LoyaltyClientsPage() {
                     <button
                       type="button"
                       onClick={() => handleApproveClient(client.id)}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-medium text-white transition hover:bg-emerald-700"
+                      className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-medium text-white transition hover:bg-emerald-700"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       Approuver
@@ -507,7 +507,7 @@ export default function LoyaltyClientsPage() {
                       type="button"
                       disabled={busy}
                       onClick={() => handleStampAction(client.id, "add_stamp")}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-3 py-2 text-xs font-medium text-white transition hover:bg-brand-700 disabled:opacity-60"
+                      className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-3 py-2 text-xs font-medium text-white transition hover:bg-brand-700 disabled:opacity-60"
                     >
                       {busy ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -521,7 +521,7 @@ export default function LoyaltyClientsPage() {
                   <button
                     type="button"
                     onClick={() => openProfile(client)}
-                    className="rounded-xl border border-gray-200 px-3 py-2 text-xs font-medium text-gray-700 transition hover:bg-gray-50"
+                    className="min-h-11 rounded-xl border border-gray-200 px-3 py-2 text-xs font-medium text-gray-700 transition hover:bg-gray-50"
                   >
                     Profil
                   </button>
@@ -548,7 +548,7 @@ export default function LoyaltyClientsPage() {
                       type="button"
                       onClick={() => setConfirmDeleteId(client.id)}
                       aria-label="Supprimer le client"
-                      className="rounded-xl border border-error-200 p-2 text-error-600 transition hover:bg-error-50"
+                      className="grid size-11 place-items-center rounded-xl border border-error-200 text-error-600 transition hover:bg-error-50"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -562,23 +562,24 @@ export default function LoyaltyClientsPage() {
 
       {/* Modal Ajouter un client */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-xl">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-2 backdrop-blur-xs sm:items-center sm:p-4">
+          <div role="dialog" aria-modal="true" aria-labelledby="add-client-title" className="max-h-[calc(100dvh-1rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-gray-200 bg-white p-4 shadow-xl sm:max-h-[90dvh] sm:p-6">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-gray-900">
+              <h2 id="add-client-title" className="text-lg font-semibold text-gray-900">
                 Nouveau client fidélité
               </h2>
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="rounded-lg p-1 text-gray-400 hover:bg-gray-100"
+                aria-label="Fermer"
+                className="grid size-11 shrink-0 place-items-center rounded-lg text-gray-600 hover:bg-gray-100"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             <form onSubmit={handleCreateClient} className="space-y-4">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1.5 block text-xs font-medium text-gray-700">
                     Prénom *
@@ -588,7 +589,7 @@ export default function LoyaltyClientsPage() {
                     value={addFirstName}
                     onChange={(e) => setAddFirstName(e.target.value)}
                     placeholder="Marie"
-                    className="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm"
+                    className="h-11 w-full min-w-0 rounded-xl border border-gray-300 bg-white px-3 text-base sm:text-sm"
                   />
                 </div>
                 <div>
@@ -600,7 +601,7 @@ export default function LoyaltyClientsPage() {
                     value={addLastName}
                     onChange={(e) => setAddLastName(e.target.value)}
                     placeholder="Jean"
-                    className="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm"
+                    className="h-11 w-full min-w-0 rounded-xl border border-gray-300 bg-white px-3 text-base sm:text-sm"
                   />
                 </div>
               </div>
@@ -614,7 +615,7 @@ export default function LoyaltyClientsPage() {
                   type="date"
                   value={addBirthDate}
                   onChange={(e) => setAddBirthDate(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm"
+                  className="h-11 w-full min-w-0 rounded-xl border border-gray-300 bg-white px-3 text-base sm:text-sm"
                 />
               </div>
 
@@ -626,7 +627,7 @@ export default function LoyaltyClientsPage() {
                   value={addPhone}
                   onChange={(e) => setAddPhone(e.target.value)}
                   placeholder="+509 ..."
-                  className="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm"
+                  className="h-11 w-full min-w-0 rounded-xl border border-gray-300 bg-white px-3 text-base sm:text-sm"
                 />
               </div>
 
@@ -639,7 +640,7 @@ export default function LoyaltyClientsPage() {
                   value={addEmail}
                   onChange={(e) => setAddEmail(e.target.value)}
                   placeholder="client@exemple.com"
-                  className="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm"
+                  className="h-11 w-full min-w-0 rounded-xl border border-gray-300 bg-white px-3 text-base sm:text-sm"
                 />
               </div>
 
@@ -673,18 +674,18 @@ export default function LoyaltyClientsPage() {
 
       {/* Modal Profil Client détaillé (format Card) */}
       {selectedClient && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-2 backdrop-blur-xs sm:items-center sm:p-4">
+          <div role="dialog" aria-modal="true" aria-labelledby="client-profile-title" className="max-h-[calc(100dvh-1rem)] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-2xl border border-gray-200 bg-white p-4 shadow-2xl sm:max-h-[90dvh] sm:p-6">
             {/* Header */}
             <div className="flex items-start justify-between gap-4 border-b border-gray-100 pb-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-600 text-base font-bold text-white">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-600 text-base font-bold text-white">
                   {selectedClient.first_name.charAt(0).toUpperCase()}
                   {selectedClient.last_name.charAt(0).toUpperCase()}
                 </div>
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-xl font-bold text-gray-900">
+                    <h2 id="client-profile-title" className="min-w-0 text-lg font-bold text-gray-900 sm:text-xl">
                       {selectedClient.first_name} {selectedClient.last_name}
                     </h2>
                     {isClientBirthdayToday(selectedClient.birth_date) && (
@@ -694,7 +695,7 @@ export default function LoyaltyClientsPage() {
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs [overflow-wrap:anywhere] text-gray-500">
                     Né(e) le {formatBirthDate(selectedClient.birth_date)} •{" "}
                     {selectedClient.phone || "Pas de tél"} •{" "}
                     {selectedClient.email || "Pas d'email"}
@@ -705,15 +706,16 @@ export default function LoyaltyClientsPage() {
               <button
                 type="button"
                 onClick={() => setSelectedClient(null)}
-                className="rounded-lg p-1.5 text-gray-400 hover:bg-gray-100"
+                aria-label="Fermer"
+                className="grid size-11 shrink-0 place-items-center rounded-lg text-gray-600 hover:bg-gray-100"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
               {/* Colonne gauche: Tampons + Anniversaire + Historique */}
-              <div className="space-y-5 md:col-span-2">
+              <div className="min-w-0 space-y-5 md:col-span-2">
                 {/* Carte Tampons */}
                 <div className="rounded-2xl border border-gray-200 bg-gray-50 p-4">
                   <div className="mb-3 flex items-center justify-between">
@@ -879,7 +881,7 @@ export default function LoyaltyClientsPage() {
               </div>
 
               {/* Colonne droite: QR Code Carte Digitale + Suppression */}
-              <div className="flex flex-col items-center justify-between rounded-2xl border border-gray-200 bg-gray-50 p-4 text-center">
+              <div className="flex min-w-0 flex-col items-center justify-between rounded-2xl border border-gray-200 bg-gray-50 p-4 text-center">
                 <div className="w-full">
                   <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-gray-500">
                     Carte Digitale Client

@@ -201,10 +201,10 @@ export default function DigitalLoyaltyCardPage() {
               </button>
             </div>
 
-            <div className="mt-5 flex items-end justify-between">
+            <div className="mt-5 flex flex-wrap items-end justify-between gap-2">
               <div>
                 <p className="text-xs uppercase tracking-wider text-brand-800">Carte Fidélité</p>
-                <h1 className="text-2xl font-bold">
+                <h1 className="text-xl font-bold [overflow-wrap:anywhere] sm:text-2xl">
                   {client.first_name} {client.last_name}
                 </h1>
               </div>
@@ -230,7 +230,7 @@ export default function DigitalLoyaltyCardPage() {
 
           {/* Tampons */}
           <div className="p-6">
-            <div className="mb-3 flex items-center justify-between">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <span className="flex items-center gap-1.5 text-sm font-semibold text-gray-900">
                 <Award className="h-4 w-4 text-brand-500" />
                 Mes Tampons : {client.stamps_count} / {stampsRequired}

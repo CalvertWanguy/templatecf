@@ -194,7 +194,7 @@ export default function LoyaltyDashboardPage() {
                   <Link
                     key={client.id}
                     href={`/carte-fidelite/clients?open=${client.id}`}
-                    className="flex items-center justify-between rounded-xl border border-pink-200 bg-white p-3.5 transition hover:border-pink-400"
+                    className="flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-pink-200 bg-white p-3.5 transition hover:border-pink-400"
                   >
                     <div>
                       <p className="font-medium text-gray-900">
@@ -218,7 +218,7 @@ export default function LoyaltyDashboardPage() {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {/* Derniers inscrits */}
             <div className="rounded-2xl border border-gray-200 bg-white p-5">
-              <div className="mb-4 flex items-center justify-between">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <UserCheck className="h-5 w-5 text-brand-500" />
                   <h2 className="text-base font-semibold text-gray-900">
@@ -243,7 +243,7 @@ export default function LoyaltyDashboardPage() {
                     <Link
                       key={client.id}
                       href={`/carte-fidelite/clients?open=${client.id}`}
-                      className="flex items-center justify-between rounded-xl border border-gray-100 p-3 transition hover:bg-gray-50"
+                      className="flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-gray-100 p-3 transition hover:bg-gray-50"
                     >
                       <div>
                         <p className="font-medium text-gray-900">
@@ -271,7 +271,7 @@ export default function LoyaltyDashboardPage() {
 
             {/* Derniers tampons / cadeaux */}
             <div className="rounded-2xl border border-gray-200 bg-white p-5">
-              <div className="mb-4 flex items-center justify-between">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Award className="h-5 w-5 text-brand-500" />
                   <h2 className="text-base font-semibold text-gray-900">
@@ -289,7 +289,7 @@ export default function LoyaltyDashboardPage() {
                   {data.recentStamps.map((stamp) => (
                     <div
                       key={stamp.id}
-                      className="flex items-center justify-between rounded-xl border border-gray-100 p-3"
+                      className="flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-gray-100 p-3"
                     >
                       <div>
                         <p className="font-medium text-gray-900">

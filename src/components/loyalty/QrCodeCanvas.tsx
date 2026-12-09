@@ -47,7 +47,7 @@ export default function QrCodeCanvas({
     return (
       <div
         style={{ width: size, height: size }}
-        className="flex items-center justify-center rounded-xl border border-dashed border-gray-300 bg-gray-50 text-xs text-gray-400"
+        className="flex max-w-full items-center justify-center rounded-xl border border-dashed border-gray-300 bg-gray-50 text-xs text-gray-400"
       >
         QR...
       </div>
@@ -56,17 +56,17 @@ export default function QrCodeCanvas({
 
   return (
     <div className="flex flex-col items-center gap-2">
-      <div className="rounded-2xl border border-gray-200 bg-white p-2.5 shadow-xs">
+      <div className="max-w-full rounded-2xl border border-gray-200 bg-white p-2.5 shadow-xs">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={dataUrl}
           alt={label || "QR Code"}
           width={size}
           height={size}
-          className="block rounded-lg"
+          className="block h-auto max-w-full rounded-lg"
         />
       </div>
-      {label && <p className="text-center text-xs text-gray-500">{label}</p>}
+      {label && <p className="max-w-full text-center text-xs [overflow-wrap:anywhere] text-gray-500">{label}</p>}
       {downloadFileName && (
         <a
           href={dataUrl}

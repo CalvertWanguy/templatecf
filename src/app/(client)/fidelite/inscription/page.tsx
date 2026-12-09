@@ -97,11 +97,11 @@ export default function LoyaltyRegistrationPage() {
           <h1 className="mt-5 text-2xl font-bold text-gray-900">
             {mode === "register" ? "Obtenez votre carte digitale" : "Retrouver ma carte"}
           </h1>
-          <p className="mt-1 text-sm text-gray-500">
-            {mode === "register"
-              ? "Cumulez des tampons à chaque visite et recevez des cadeaux + une surprise pour votre anniversaire !"
-              : "Entrez votre code carte, email, téléphone ou votre nom et date de naissance."}
-          </p>
+          {mode === "lookup" && (
+            <p className="mt-1 text-sm text-gray-600">
+              Entrez votre code carte, email, téléphone ou votre nom et date de naissance.
+            </p>
+          )}
         </div>
 
         {!pendingToken && (
