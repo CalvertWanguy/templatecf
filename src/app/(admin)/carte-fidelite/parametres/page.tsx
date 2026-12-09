@@ -1,7 +1,6 @@
 "use client";
 
 import PageBreadCrumb from "@/components/common/PageBreadCrumb";
-import LoyaltyTabs from "@/components/loyalty/LoyaltyTabs";
 import QrCodeCanvas from "@/components/loyalty/QrCodeCanvas";
 import type { LoyaltySettings } from "@/types/loyalty";
 import { CheckCircle2, Copy, ExternalLink, Loader2, QrCode, Save } from "lucide-react";
@@ -86,7 +85,6 @@ export default function LoyaltySettingsPage() {
   return (
     <div>
       <PageBreadCrumb pageTitle="Carte Fidélité — Paramètres" />
-      <LoyaltyTabs />
 
       {loading ? (
         <div className="flex h-56 items-center justify-center rounded-2xl border border-gray-200 bg-white">

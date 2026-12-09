@@ -1,7 +1,6 @@
 "use client";
 
 import PageBreadCrumb from "@/components/common/PageBreadCrumb";
-import LoyaltyTabs from "@/components/loyalty/LoyaltyTabs";
 import QrCodeCanvas from "@/components/loyalty/QrCodeCanvas";
 import type { LoyaltyClient, LoyaltySettings, LoyaltyStamp } from "@/types/loyalty";
 import {
@@ -312,7 +311,6 @@ export default function LoyaltyClientsPage() {
   return (
     <div>
       <PageBreadCrumb pageTitle="Carte Fidélité — Clients" />
-      <LoyaltyTabs />
 
       {/* Barre outils : Recherche + Filtres + Ajouter */}
       <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-4 lg:flex-row lg:items-center lg:justify-between">

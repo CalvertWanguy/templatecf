@@ -1,7 +1,6 @@
 "use client";
 
 import PageBreadCrumb from "@/components/common/PageBreadCrumb";
-import LoyaltyTabs from "@/components/loyalty/LoyaltyTabs";
 import type { LoyaltyDashboardData } from "@/types/loyalty";
 import {
   Award,
@@ -59,8 +58,7 @@ export default function LoyaltyDashboardPage() {
 
   return (
     <div>
-      <PageBreadCrumb pageTitle="Carte Fidélité — Dashboard" />
-      <LoyaltyTabs />
+      <PageBreadCrumb pageTitle="Tableau de bord" />
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
