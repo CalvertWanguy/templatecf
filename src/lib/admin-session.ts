@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
 export const adminCookie = "cf-admin-session";
 
@@ -13,7 +13,7 @@ export function authClient() {
 }
 
 export async function hasAdminAccess(id: string) {
-  const { data } = await supabaseAdmin
+  const { data } = await getSupabaseAdmin()
     .from("loyalty_admins")
     .select("user_id")
     .eq("user_id", id)

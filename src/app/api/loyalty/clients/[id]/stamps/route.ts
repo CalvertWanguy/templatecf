@@ -1,7 +1,7 @@
 import { notifyLoyaltyClient } from "@/lib/loyalty-push";
 import { getAdmin } from "@/lib/admin-session";
 import { NextRequest, NextResponse } from "next/server";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { getLoyaltySettings } from "@/lib/loyalty-server";
 
 export const dynamic = "force-dynamic";
@@ -22,7 +22,7 @@ export async function POST(
     const addedBy = admin.email || "Admin";
     const note = body.note ? String(body.note).trim() : null;
 
-    const { data: updated, error } = await supabaseAdmin.rpc("apply_loyalty_stamp", {
+    const { data: updated, error } = await getSupabaseAdmin().rpc("apply_loyalty_stamp", {
       target_id: id, stamp_action: action, staff: addedBy, stamp_note: note,
     });
     if (error?.code === "PT400" || error?.code === "PT404") {
@@ -31,7 +31,7 @@ export async function POST(
     if (error) throw error;
 
     const settings = await getLoyaltySettings();
-    const { data: history } = await supabaseAdmin
+    const { data: history } = await getSupabaseAdmin()
       .from("loyalty_stamps")
       .select("*")
       .eq("client_id", id)

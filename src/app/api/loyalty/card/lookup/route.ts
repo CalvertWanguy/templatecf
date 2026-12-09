@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +12,7 @@ export async function POST(request: NextRequest) {
     const birthDate = String(body.birth_date || "").trim();
 
     if (/^CF-[a-f0-9]{10}(?:[a-f0-9]{22})?$/i.test(identifier)) {
-      const { data, error } = await supabaseAdmin.from("loyalty_clients")
+      const { data, error } = await getSupabaseAdmin().from("loyalty_clients")
         .select("qr_token").eq("qr_token", identifier.toUpperCase()).maybeSingle();
       if (error) throw error;
       if (data) return NextResponse.json(data);
@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
 
     if (firstName && lastName && /^\d{4}-\d{2}-\d{2}$/.test(birthDate)
       && !/[%_*\\]/.test(firstName + lastName + identifier)) {
-      const { data, error } = await supabaseAdmin.from("loyalty_clients")
+      const { data, error } = await getSupabaseAdmin().from("loyalty_clients")
         .select("qr_token, email, phone")
         .ilike("first_name", firstName)
         .ilike("last_name", lastName)

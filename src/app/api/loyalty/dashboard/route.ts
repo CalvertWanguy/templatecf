@@ -1,6 +1,6 @@
 import { getAdmin } from "@/lib/admin-session";
 import { NextResponse } from "next/server";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { getLoyaltySettings, isBirthdayToday } from "@/lib/loyalty-server";
 import type { LoyaltyClient } from "@/types/loyalty";
 
@@ -12,15 +12,15 @@ export async function GET() {
   try {
     const [settings, clientsRes, stampsCountRes, recentStampsRes] = await Promise.all([
       getLoyaltySettings(),
-      supabaseAdmin
+      getSupabaseAdmin()
         .from("loyalty_clients")
         .select("*")
         .order("created_at", { ascending: false }),
-      supabaseAdmin
+      getSupabaseAdmin()
         .from("loyalty_stamps")
         .select("id", { count: "exact", head: true })
         .eq("type", "stamp"),
-      supabaseAdmin
+      getSupabaseAdmin()
         .from("loyalty_stamps")
         .select("*, loyalty_clients(first_name, last_name)")
         .order("created_at", { ascending: false })

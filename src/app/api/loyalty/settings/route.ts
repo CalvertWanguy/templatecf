@@ -1,6 +1,6 @@
 import { getAdmin } from "@/lib/admin-session";
 import { NextRequest, NextResponse } from "next/server";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { getLoyaltySettings } from "@/lib/loyalty-server";
 
 export const dynamic = "force-dynamic";
@@ -33,7 +33,7 @@ export async function PUT(request: NextRequest) {
       );
     }
 
-    const { data, error } = await supabaseAdmin
+    const { data, error } = await getSupabaseAdmin()
       .from("loyalty_settings")
       .upsert(
         {

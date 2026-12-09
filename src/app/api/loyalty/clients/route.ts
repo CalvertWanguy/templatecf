@@ -1,6 +1,6 @@
 import { getAdmin } from "@/lib/admin-session";
 import { NextRequest, NextResponse } from "next/server";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { generateQrToken, getLoyaltySettings } from "@/lib/loyalty-server";
 
 export const dynamic = "force-dynamic";
@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const status = (searchParams.get("status") || "").trim();
 
-    let query = supabaseAdmin
+    let query = getSupabaseAdmin()
       .from("loyalty_clients")
       .select("*")
       .order("created_at", { ascending: false });
@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
     const status = source === "admin" ? "active" : settings.auto_approve ? "active" : "pending";
     const qrToken = generateQrToken();
 
-    const { data, error } = await supabaseAdmin
+    const { data, error } = await getSupabaseAdmin()
       .from("loyalty_clients")
       .insert({
         first_name: firstName,

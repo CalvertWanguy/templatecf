@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import type { LoyaltySettings } from "@/types/loyalty";
 
 export const BRAND_NAME = process.env.NEXT_PUBLIC_BRAND_NAME || "FideliCard";
@@ -14,7 +14,7 @@ export const DEFAULT_LOYALTY_SETTINGS: LoyaltySettings = {
 };
 
 export async function getLoyaltySettings(): Promise<LoyaltySettings> {
-  const { data } = await supabaseAdmin
+  const { data } = await getSupabaseAdmin()
     .from("loyalty_settings")
     .select("*")
     .eq("id", "default")
@@ -22,7 +22,7 @@ export async function getLoyaltySettings(): Promise<LoyaltySettings> {
 
   if (data) return data as LoyaltySettings;
 
-  const { data: inserted } = await supabaseAdmin
+  const { data: inserted } = await getSupabaseAdmin()
     .from("loyalty_settings")
     .upsert(
       {

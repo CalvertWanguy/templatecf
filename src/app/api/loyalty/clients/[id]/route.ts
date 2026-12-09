@@ -1,6 +1,6 @@
 import { getAdmin } from "@/lib/admin-session";
 import { NextRequest, NextResponse } from "next/server";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
 export const dynamic = "force-dynamic";
 
@@ -13,8 +13,8 @@ export async function GET(
   try {
     const { id } = await context.params;
     const [clientRes, stampsRes] = await Promise.all([
-      supabaseAdmin.from("loyalty_clients").select("*").eq("id", id).maybeSingle(),
-      supabaseAdmin
+      getSupabaseAdmin().from("loyalty_clients").select("*").eq("id", id).maybeSingle(),
+      getSupabaseAdmin()
         .from("loyalty_stamps")
         .select("*")
         .eq("client_id", id)
@@ -70,7 +70,7 @@ export async function PATCH(
       updates.status = body.status;
     }
 
-    const { data, error } = await supabaseAdmin
+    const { data, error } = await getSupabaseAdmin()
       .from("loyalty_clients")
       .update(updates)
       .eq("id", id)
@@ -97,7 +97,7 @@ export async function DELETE(
   if (!admin) return NextResponse.json({ error: "Accès réservé au CMS." }, { status: 401 });
   try {
     const { id } = await context.params;
-    const { data, error } = await supabaseAdmin
+    const { data, error } = await getSupabaseAdmin()
       .from("loyalty_clients")
       .delete()
       .eq("id", id)

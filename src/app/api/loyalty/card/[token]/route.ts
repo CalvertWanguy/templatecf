@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { formatBirthdayMessage, getLoyaltySettings, isBirthdayToday } from "@/lib/loyalty-server";
 
 export const dynamic = "force-dynamic";
@@ -11,7 +11,7 @@ export async function GET(
   try {
     const { token } = await context.params;
     const [clientRes, settings] = await Promise.all([
-      supabaseAdmin.from("loyalty_clients").select("id, first_name, last_name, birth_date, qr_token, stamps_count, gifts_count, status, last_birthday_sent_year").eq("qr_token", token).maybeSingle(),
+      getSupabaseAdmin().from("loyalty_clients").select("id, first_name, last_name, birth_date, qr_token, stamps_count, gifts_count, status, last_birthday_sent_year").eq("qr_token", token).maybeSingle(),
       getLoyaltySettings(),
     ]);
 
@@ -21,7 +21,7 @@ export async function GET(
     }
 
     const { birth_date: birthDate, ...client } = clientRes.data;
-    const { data: stamps } = await supabaseAdmin
+    const { data: stamps } = await getSupabaseAdmin()
       .from("loyalty_stamps")
       .select("id, type, note, created_at")
       .eq("client_id", client.id)

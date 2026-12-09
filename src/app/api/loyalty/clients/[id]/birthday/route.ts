@@ -1,7 +1,7 @@
 import { getAdmin } from "@/lib/admin-session";
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { BRAND_NAME, formatBirthdayMessage, getLoyaltySettings } from "@/lib/loyalty-server";
 
 export const dynamic = "force-dynamic";
@@ -16,7 +16,7 @@ export async function POST(
     const { id } = await context.params;
     const body = await request.json().catch(() => ({}));
 
-    const { data: clientRow, error } = await supabaseAdmin
+    const { data: clientRow, error } = await getSupabaseAdmin()
       .from("loyalty_clients")
       .select("*")
       .eq("id", id)
@@ -68,7 +68,7 @@ export async function POST(
     }
 
     const currentYear = new Date().getFullYear();
-    const { data: updated } = await supabaseAdmin
+    const { data: updated } = await getSupabaseAdmin()
       .from("loyalty_clients")
       .update({
         last_birthday_sent_year: currentYear,

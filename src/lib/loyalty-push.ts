@@ -1,6 +1,6 @@
 import { sendNotification, WebPushError } from "web-push";
 import { BRAND_NAME } from "@/lib/loyalty-server";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
 export function isPushEndpoint(endpoint: string) {
   try {
@@ -21,7 +21,7 @@ export async function notifyLoyaltyClient(clientId: string, body: string) {
   const subject = process.env.VAPID_SUBJECT;
   if (!publicKey || !privateKey || !subject) return;
 
-  const { data } = await supabaseAdmin.from("loyalty_push_subscriptions")
+  const { data } = await getSupabaseAdmin().from("loyalty_push_subscriptions")
     .select("endpoint, keys_json").eq("client_id", clientId);
 
   await Promise.allSettled((data || []).map(async ({ endpoint, keys_json: keys }) => {
@@ -33,7 +33,7 @@ export async function notifyLoyaltyClient(clientId: string, body: string) {
       });
     } catch (error) {
       if (error instanceof WebPushError && [404, 410].includes(error.statusCode)) {
-        await supabaseAdmin.from("loyalty_push_subscriptions").delete().eq("endpoint", endpoint);
+        await getSupabaseAdmin().from("loyalty_push_subscriptions").delete().eq("endpoint", endpoint);
       }
     }
   }));
