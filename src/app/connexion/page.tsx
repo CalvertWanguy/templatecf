@@ -2,7 +2,6 @@
 
 import { Eye, EyeOff } from "lucide-react";
 import BrandLogo from "@/components/common/BrandLogo";
-import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
 export default function LoginPage() {
@@ -37,8 +36,10 @@ export default function LoginPage() {
   return (
     <main className="grid min-h-dvh place-items-center bg-brand-50 px-4 py-10">
       <section className="w-full max-w-sm rounded-3xl border border-brand-100 bg-white p-7 shadow-sm">
-        <BrandLogo />
-        <h1 className="mt-5 text-2xl font-bold">Connexion au CMS</h1>
+        <header className="flex flex-col items-center gap-4 text-center">
+          <BrandLogo />
+          <h1 className="text-2xl font-bold">Connexion au CMS</h1>
+        </header>
         <form onSubmit={submit} className="mt-6 grid gap-4">
           <label className="grid gap-2 text-sm font-medium">
             Adresse e-mail
@@ -58,7 +59,6 @@ export default function LoginPage() {
             {busy ? "Connexion…" : "Se connecter"}
           </button>
         </form>
-        <Link className="mt-5 inline-block text-sm font-medium text-brand-700" href="/fidelite/carte">Accéder à ma carte</Link>
       </section>
     </main>
   );

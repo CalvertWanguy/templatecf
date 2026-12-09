@@ -4,7 +4,6 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: process.env.NEXT_PUBLIC_BRAND_NAME || "Nom Entreprise",
   description: "Votre programme de fidélité",
-  icons: { icon: "/images/logo.svg" },
   referrer: "no-referrer",
 };
 
