@@ -7,8 +7,10 @@
   --color-brand-300: #fdba74;
   --color-brand-400: #fb923c;
   --color-brand-500: #f97316;
-  --color-brand-600: #ea580c;
-  --color-brand-700: #c2410c;
+  --color-brand-600: #c2410c;
+  --color-brand-700: #9a3412;
+  --color-brand-800: #7c2d12;
+  --color-brand-900: #431407;
 
   --color-error-50: #fef2f2;
   --color-error-200: #fecaca;
@@ -20,7 +22,11 @@
   --shadow-theme-xs: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
 }
 
+:root {
+  color-scheme: light;
+}
+
 body {
-  background-color: #f9fafb;
+  background-color: #fffaf5;
   color: #111827;
 }

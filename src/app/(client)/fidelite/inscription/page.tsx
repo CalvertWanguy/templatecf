@@ -1,12 +1,12 @@
 "use client";
 
 import { CheckCircle2, Clock, Loader2 } from "lucide-react";
-import Image from "next/image";
+import BrandLogo from "@/components/common/BrandLogo";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-const brandName = process.env.NEXT_PUBLIC_BRAND_NAME || "FideliCard";
+const brandName = process.env.NEXT_PUBLIC_BRAND_NAME || "Nom Entreprise";
 
 export default function LoyaltyRegistrationPage() {
   const router = useRouter();
@@ -90,20 +90,14 @@ export default function LoyaltyRegistrationPage() {
   };
 
   return (
-    <div className="min-h-[80vh] bg-gradient-to-b from-orange-50/70 to-white px-4 py-10 dark:from-gray-950 dark:to-gray-900">
-      <div className="mx-auto max-w-md rounded-3xl border border-orange-100 bg-white p-6 shadow-xl dark:border-gray-800 dark:bg-gray-900 sm:p-8">
+    <div className="min-h-dvh bg-gradient-to-b from-brand-50 to-[#fffaf5] px-4 py-10">
+      <div className="mx-auto max-w-md rounded-3xl border border-brand-100 bg-white p-6 shadow-sm sm:p-8">
         <div className="mb-6 flex flex-col items-center text-center">
-          <Image
-            src="/images/logo.svg"
-            alt={brandName}
-            width={130}
-            height={52}
-            className="mb-3 h-auto w-32 object-contain"
-          />
-          <h1 className="mt-2 text-2xl font-bold text-gray-900 dark:text-white">
+          <BrandLogo />
+          <h1 className="mt-5 text-2xl font-bold text-gray-900">
             {mode === "register" ? "Obtenez votre carte digitale" : "Retrouver ma carte"}
           </h1>
-          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+          <p className="mt-1 text-sm text-gray-500">
             {mode === "register"
               ? "Cumulez des tampons à chaque visite et recevez des cadeaux + une surprise pour votre anniversaire !"
               : "Entrez votre code carte, email, téléphone ou votre nom et date de naissance."}
@@ -111,7 +105,7 @@ export default function LoyaltyRegistrationPage() {
         </div>
 
         {!pendingToken && (
-          <div className="mb-5 grid grid-cols-2 gap-2 rounded-2xl bg-gray-100 p-1 dark:bg-gray-800">
+          <div className="mb-5 grid grid-cols-2 gap-2 rounded-2xl bg-brand-50 p-1">
             <button
               type="button"
               onClick={() => {
@@ -120,8 +114,8 @@ export default function LoyaltyRegistrationPage() {
               }}
               className={`rounded-xl py-2 text-xs font-semibold transition ${
                 mode === "register"
-                  ? "bg-white text-gray-900 shadow-xs dark:bg-gray-900 dark:text-white"
-                  : "text-gray-600 dark:text-gray-400"
+                  ? "bg-white text-brand-800 shadow-xs"
+                  : "text-gray-600"
               }`}
             >
               Nouvelle carte
@@ -134,8 +128,8 @@ export default function LoyaltyRegistrationPage() {
               }}
               className={`rounded-xl py-2 text-xs font-semibold transition ${
                 mode === "lookup"
-                  ? "bg-white text-gray-900 shadow-xs dark:bg-gray-900 dark:text-white"
-                  : "text-gray-600 dark:text-gray-400"
+                  ? "bg-white text-brand-800 shadow-xs"
+                  : "text-gray-600"
               }`}
             >
               J&apos;ai déjà une carte
@@ -144,17 +138,17 @@ export default function LoyaltyRegistrationPage() {
         )}
 
         {pendingToken ? (
-          <div className="space-y-4 rounded-2xl border border-amber-200 bg-amber-50/70 p-5 text-center dark:border-amber-500/30 dark:bg-amber-500/10">
-            <Clock className="mx-auto h-10 w-10 text-amber-600 dark:text-amber-400" />
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+          <div className="space-y-4 rounded-2xl border border-amber-200 bg-amber-50/70 p-5 text-center">
+            <Clock className="mx-auto h-10 w-10 text-amber-600" />
+            <h2 className="text-lg font-semibold text-gray-900">
               Demande envoyée !
             </h2>
-            <p className="text-sm text-gray-600 dark:text-gray-300">
+            <p className="text-sm text-gray-600">
               Votre demande d&apos;inscription est en attente de validation par l&apos;équipe {brandName}.
             </p>
             <Link
               href={`/fidelite/carte/${pendingToken}`}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 py-3 text-sm font-semibold text-white hover:bg-brand-600"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white hover:bg-brand-700"
             >
               <CheckCircle2 className="h-4 w-4" />
               Voir ma carte digitale
@@ -163,62 +157,62 @@ export default function LoyaltyRegistrationPage() {
         ) : mode === "lookup" ? (
           <form onSubmit={handleLookup} className="space-y-4">
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-gray-700 dark:text-gray-300">
+              <label className="mb-1.5 block text-xs font-medium text-gray-700">
                 Code carte (CF-…) ou contact de la carte
               </label>
               <input
                 value={lookupIdentifier}
                 onChange={(e) => setLookupIdentifier(e.target.value)}
                 placeholder="Ex. CF-… ou votre adresse e-mail"
-                className="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-900 outline-hidden focus:border-brand-400 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+                className="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-900 outline-hidden focus:border-brand-400"
               />
             </div>
 
             <div className="relative flex items-center py-1">
-              <div className="flex-grow border-t border-gray-200 dark:border-gray-800" />
+              <div className="flex-grow border-t border-gray-200" />
               <span className="mx-3 text-[11px] uppercase text-gray-400">Identité requise si vous utilisez un contact</span>
-              <div className="flex-grow border-t border-gray-200 dark:border-gray-800" />
+              <div className="flex-grow border-t border-gray-200" />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-gray-700 dark:text-gray-300">
+                <label className="mb-1.5 block text-xs font-medium text-gray-700">
                   Prénom
                 </label>
                 <input
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   placeholder="Prénom"
-                  className="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-900 outline-hidden focus:border-brand-400 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+                  className="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-900 outline-hidden focus:border-brand-400"
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-gray-700 dark:text-gray-300">
+                <label className="mb-1.5 block text-xs font-medium text-gray-700">
                   Nom
                 </label>
                 <input
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
                   placeholder="Nom"
-                  className="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-900 outline-hidden focus:border-brand-400 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+                  className="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-900 outline-hidden focus:border-brand-400"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-gray-700 dark:text-gray-300">
+              <label className="mb-1.5 block text-xs font-medium text-gray-700">
                 Date de naissance
               </label>
               <input
                 type="date"
                 value={birthDate}
                 onChange={(e) => setBirthDate(e.target.value)}
-                className="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-900 outline-hidden focus:border-brand-400 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+                className="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-900 outline-hidden focus:border-brand-400"
               />
             </div>
 
             {error && (
-              <div className="rounded-xl bg-error-50 p-3 text-xs text-error-600 dark:bg-error-500/10 dark:text-error-400">
+              <div className="rounded-xl bg-error-50 p-3 text-xs text-error-600">
                 {error}
               </div>
             )}
@@ -226,7 +220,7 @@ export default function LoyaltyRegistrationPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 text-sm font-semibold text-white shadow-md transition hover:bg-brand-600 disabled:opacity-60"
+              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white shadow-md transition hover:bg-brand-700 disabled:opacity-60"
             >
               {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
               Voir ma carte
@@ -236,7 +230,7 @@ export default function LoyaltyRegistrationPage() {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-gray-700 dark:text-gray-300">
+                <label className="mb-1.5 block text-xs font-medium text-gray-700">
                   Prénom *
                 </label>
                 <input
@@ -244,11 +238,11 @@ export default function LoyaltyRegistrationPage() {
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   placeholder="Votre prénom"
-                  className="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-900 outline-hidden focus:border-brand-400 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+                  className="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-900 outline-hidden focus:border-brand-400"
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-gray-700 dark:text-gray-300">
+                <label className="mb-1.5 block text-xs font-medium text-gray-700">
                   Nom *
                 </label>
                 <input
@@ -256,13 +250,13 @@ export default function LoyaltyRegistrationPage() {
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
                   placeholder="Votre nom"
-                  className="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-900 outline-hidden focus:border-brand-400 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+                  className="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-900 outline-hidden focus:border-brand-400"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-gray-700 dark:text-gray-300">
+              <label className="mb-1.5 block text-xs font-medium text-gray-700">
                 Date de naissance *
               </label>
               <input
@@ -270,24 +264,24 @@ export default function LoyaltyRegistrationPage() {
                 type="date"
                 value={birthDate}
                 onChange={(e) => setBirthDate(e.target.value)}
-                className="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-900 outline-hidden focus:border-brand-400 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+                className="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-900 outline-hidden focus:border-brand-400"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-gray-700 dark:text-gray-300">
+              <label className="mb-1.5 block text-xs font-medium text-gray-700">
                 Téléphone / WhatsApp (optionnel)
               </label>
               <input
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+509 ..."
-                className="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-900 outline-hidden focus:border-brand-400 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+                className="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-900 outline-hidden focus:border-brand-400"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-gray-700 dark:text-gray-300">
+              <label className="mb-1.5 block text-xs font-medium text-gray-700">
                 Email (optionnel)
               </label>
               <input
@@ -295,12 +289,12 @@ export default function LoyaltyRegistrationPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="vous@exemple.com"
-                className="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-900 outline-hidden focus:border-brand-400 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+                className="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-900 outline-hidden focus:border-brand-400"
               />
             </div>
 
             {error && (
-              <div className="rounded-xl bg-error-50 p-3 text-xs text-error-600 dark:bg-error-500/10 dark:text-error-400">
+              <div className="rounded-xl bg-error-50 p-3 text-xs text-error-600">
                 {error}
               </div>
             )}
@@ -308,7 +302,7 @@ export default function LoyaltyRegistrationPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 text-sm font-semibold text-white shadow-md transition hover:bg-brand-600 disabled:opacity-60"
+              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white shadow-md transition hover:bg-brand-700 disabled:opacity-60"
             >
               {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
               Créer ma carte fidélité

@@ -13,7 +13,7 @@ import {
   Loader2,
   RefreshCcw,
 } from "lucide-react";
-import Image from "next/image";
+import BrandLogo from "@/components/common/BrandLogo";
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
@@ -30,7 +30,7 @@ interface CardResponse {
   birthdayMessage: string | null;
 }
 
-const brandName = process.env.NEXT_PUBLIC_BRAND_NAME || "FideliCard";
+const brandName = process.env.NEXT_PUBLIC_BRAND_NAME || "Nom Entreprise";
 
 export default function DigitalLoyaltyCardPage() {
   const params = useParams<{ token: string }>();
@@ -172,38 +172,30 @@ export default function DigitalLoyaltyCardPage() {
   const cardUrl = origin ? `${origin}/fidelite/carte/${client.qr_token}` : "";
 
   return (
-    <div className="min-h-[85vh] bg-gradient-to-b from-orange-50/80 to-white px-4 py-8 dark:from-gray-950 dark:to-gray-900">
+    <div className="min-h-dvh bg-gradient-to-b from-brand-50 to-[#fffaf5] px-4 py-8">
       <div className="mx-auto max-w-md space-y-5">
         {/* Bannière Anniversaire */}
         {birthdayToday && birthdayMessage && (
-          <div className="rounded-3xl border border-pink-300 bg-gradient-to-r from-pink-500 to-orange-500 p-5 text-white shadow-lg">
+          <div className="rounded-3xl border border-pink-200 bg-gradient-to-r from-pink-50 to-orange-50 p-5 text-rose-900">
             <div className="mb-1 flex items-center gap-2 text-sm font-bold">
               <Cake className="h-5 w-5" />
               Joyeux Anniversaire {client.first_name} !
             </div>
-            <p className="text-sm leading-relaxed text-white/95">{birthdayMessage}</p>
+            <p className="text-sm leading-relaxed text-rose-800">{birthdayMessage}</p>
           </div>
         )}
 
         {/* Carte Digitale */}
-        <div className="overflow-hidden rounded-3xl border border-orange-200 bg-white shadow-xl dark:border-gray-800 dark:bg-gray-900">
+        <div className="overflow-hidden rounded-3xl border border-brand-100 bg-white shadow-sm">
           {/* Top header */}
-          <div className="bg-gradient-to-r from-orange-500 to-amber-500 p-6 text-white">
+          <div className="border-b border-brand-100 bg-gradient-to-r from-brand-50 to-amber-50 p-6 text-brand-900">
             <div className="flex items-center justify-between">
-              <div className="rounded-xl bg-white/95 px-2.5 py-1">
-                <Image
-                  src="/images/logo.svg"
-                  alt={brandName}
-                  width={90}
-                  height={36}
-                  className="h-7 w-auto object-contain"
-                />
-              </div>
+              <BrandLogo compact />
               <button
                 type="button"
                 onClick={loadCard}
                 aria-label="Actualiser la carte"
-                className="rounded-full bg-white/20 p-2 text-white transition hover:bg-white/30"
+                className="rounded-full bg-white p-2 text-brand-800 transition hover:bg-brand-100"
               >
                 <RefreshCcw className="h-4 w-4" />
               </button>
@@ -211,7 +203,7 @@ export default function DigitalLoyaltyCardPage() {
 
             <div className="mt-5 flex items-end justify-between">
               <div>
-                <p className="text-xs uppercase tracking-wider text-white/80">Carte Fidélité</p>
+                <p className="text-xs uppercase tracking-wider text-brand-800">Carte Fidélité</p>
                 <h1 className="text-2xl font-bold">
                   {client.first_name} {client.last_name}
                 </h1>
@@ -239,11 +231,11 @@ export default function DigitalLoyaltyCardPage() {
           {/* Tampons */}
           <div className="p-6">
             <div className="mb-3 flex items-center justify-between">
-              <span className="flex items-center gap-1.5 text-sm font-semibold text-gray-900 dark:text-white">
+              <span className="flex items-center gap-1.5 text-sm font-semibold text-gray-900">
                 <Award className="h-4 w-4 text-brand-500" />
                 Mes Tampons : {client.stamps_count} / {stampsRequired}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400">
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">
                 <Gift className="h-3.5 w-3.5" />
                 {client.gifts_count} cadeau(x)
               </span>
@@ -257,8 +249,8 @@ export default function DigitalLoyaltyCardPage() {
                     key={idx}
                     className={`flex h-12 items-center justify-center rounded-2xl border text-sm font-bold transition ${
                       filled
-                        ? "border-brand-500 bg-brand-500 text-white shadow-sm"
-                        : "border-dashed border-gray-300 bg-gray-50 text-gray-400 dark:border-gray-700 dark:bg-gray-800"
+                        ? "border-brand-500 bg-brand-600 text-white shadow-sm"
+                        : "border-dashed border-gray-300 bg-gray-50 text-gray-400"
                     }`}
                   >
                     {filled ? "✓" : idx + 1}
@@ -268,13 +260,13 @@ export default function DigitalLoyaltyCardPage() {
             </div>
 
             {client.stamps_count >= stampsRequired && (
-              <div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-center text-sm font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
+              <div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-center text-sm font-semibold text-emerald-700">
                 🎉 Félicitations ! Votre cadeau est prêt au comptoir {brandName} !
               </div>
             )}
 
             {/* QR Code personnel */}
-            <div className="mt-6 flex flex-col items-center border-t border-gray-100 pt-6 dark:border-gray-800">
+            <div className="mt-6 flex flex-col items-center border-t border-gray-100 pt-6">
               <QrCodeCanvas
                 value={cardUrl || client.qr_token}
                 size={165}
@@ -283,19 +275,19 @@ export default function DigitalLoyaltyCardPage() {
             </div>
 
             {/* PWA Install + Notifications */}
-            <div className="mt-5 space-y-2.5 border-t border-gray-100 pt-5 dark:border-gray-800">
+            <div className="mt-5 space-y-2.5 border-t border-gray-100 pt-5">
               <button
                 type="button"
                 onClick={handleInstallPwa}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-gray-800 dark:bg-white dark:text-gray-900"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-100 px-4 py-2.5 text-xs font-semibold text-brand-800 transition hover:bg-brand-200"
               >
                 <Download className="h-4 w-4" />
                 {isInstalled ? "Application installée" : "Installer l’application sur mon téléphone"}
               </button>
 
               {showInstallHelp && (
-                <div className="rounded-xl border border-gray-200 bg-gray-50 p-3 text-left text-[11px] leading-relaxed text-gray-600 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300">
-                  <p className="font-semibold text-gray-800 dark:text-white">
+                <div className="rounded-xl border border-gray-200 bg-gray-50 p-3 text-left text-[11px] leading-relaxed text-gray-600">
+                  <p className="font-semibold text-gray-800">
                     {isInstalled ? "Votre carte est accessible depuis l’écran d’accueil." : "Comment installer sur votre téléphone"}
                   </p>
                   {!isInstalled && <p className="mt-1">
@@ -310,14 +302,14 @@ export default function DigitalLoyaltyCardPage() {
             <button
               type="button"
               onClick={handleEnableNotifications}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-xs font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-xs font-medium text-gray-700 transition hover:bg-gray-50"
             >
               <Bell className="h-4 w-4 text-brand-500" />
               Activer les notifications
             </button>
 
               {notifStatus && (
-                <p className="text-center text-xs leading-relaxed text-gray-500 dark:text-gray-400">
+                <p className="text-center text-xs leading-relaxed text-gray-500">
                   {notifStatus}
                 </p>
               )}
@@ -327,15 +319,15 @@ export default function DigitalLoyaltyCardPage() {
 
         {/* Historique */}
         {stamps.length > 0 && (
-          <div className="rounded-2xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900">
-            <h2 className="mb-3 text-sm font-semibold text-gray-900 dark:text-white">
+          <div className="rounded-2xl border border-gray-200 bg-white p-4">
+            <h2 className="mb-3 text-sm font-semibold text-gray-900">
               Activité récente
             </h2>
             <div className="space-y-2">
               {stamps.slice(0, 6).map((s) => (
                 <div
                   key={s.id}
-                  className="flex items-center justify-between text-xs text-gray-600 dark:text-gray-300"
+                  className="flex items-center justify-between text-xs text-gray-600"
                 >
                   <span>{s.type === "gift_redeemed" ? "🎁 Cadeau remis" : "✓ +1 Tampon"}</span>
                   <span className="text-gray-400">

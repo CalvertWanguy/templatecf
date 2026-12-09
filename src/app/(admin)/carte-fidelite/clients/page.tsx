@@ -315,7 +315,7 @@ export default function LoyaltyClientsPage() {
       <LoyaltyTabs />
 
       {/* Barre outils : Recherche + Filtres + Ajouter */}
-      <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900 lg:flex-row lg:items-center lg:justify-between">
+      <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
           <input
@@ -323,7 +323,7 @@ export default function LoyaltyClientsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Rechercher un client (nom, prénom, téléphone, email ou code QR)..."
-            className="h-11 w-full rounded-xl border border-gray-200 bg-gray-50 pl-10 pr-4 text-sm text-gray-900 outline-hidden transition focus:border-brand-400 focus:bg-white dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+            className="h-11 w-full rounded-xl border border-gray-200 bg-gray-50 pl-10 pr-4 text-sm text-gray-900 outline-hidden transition focus:border-brand-400 focus:bg-white"
           />
         </div>
 
@@ -333,8 +333,8 @@ export default function LoyaltyClientsPage() {
             onClick={() => setFilter("all")}
             className={`rounded-xl px-3 py-2 text-xs font-medium transition ${
               filter === "all"
-                ? "bg-gray-900 text-white dark:bg-white dark:text-gray-900"
-                : "bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"
+                ? "bg-brand-100 text-brand-800"
+                : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
             Tous ({clients.length})
@@ -345,7 +345,7 @@ export default function LoyaltyClientsPage() {
             className={`rounded-xl px-3 py-2 text-xs font-medium transition ${
               filter === "active"
                 ? "bg-emerald-600 text-white"
-                : "bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"
+                : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
             Actifs
@@ -356,7 +356,7 @@ export default function LoyaltyClientsPage() {
             className={`rounded-xl px-3 py-2 text-xs font-medium transition ${
               filter === "pending"
                 ? "bg-amber-500 text-white"
-                : "bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"
+                : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
             En attente ({pendingCount})
@@ -367,7 +367,7 @@ export default function LoyaltyClientsPage() {
             className={`inline-flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-medium transition ${
               filter === "birthday"
                 ? "bg-pink-600 text-white"
-                : "bg-pink-50 text-pink-700 hover:bg-pink-100 dark:bg-pink-500/15 dark:text-pink-300"
+                : "bg-pink-50 text-pink-700 hover:bg-pink-100"
             }`}
           >
             <Cake className="h-3.5 w-3.5" />
@@ -377,7 +377,7 @@ export default function LoyaltyClientsPage() {
           <button
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-4 py-2 text-sm font-medium text-white shadow-theme-xs transition hover:bg-brand-600"
+            className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-sm font-medium text-white shadow-theme-xs transition hover:bg-brand-700"
           >
             <UserPlus className="h-4 w-4" />
             Ajouter un client
@@ -387,12 +387,12 @@ export default function LoyaltyClientsPage() {
 
       {/* Grille de Cards Clients */}
       {loading ? (
-        <div className="flex h-56 items-center justify-center rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
+        <div className="flex h-56 items-center justify-center rounded-2xl border border-gray-200 bg-white">
           <Loader2 className="h-7 w-7 animate-spin text-brand-500" />
         </div>
       ) : filteredClients.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-12 text-center dark:border-gray-700 dark:bg-gray-900">
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+        <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-12 text-center">
+          <p className="text-sm text-gray-500">
             Aucun client trouvé avec ces critères.
           </p>
         </div>
@@ -408,25 +408,25 @@ export default function LoyaltyClientsPage() {
             return (
               <div
                 key={client.id}
-                className={`flex flex-col justify-between rounded-2xl border bg-white p-5 transition hover:shadow-md dark:bg-gray-900 ${
+                className={`flex flex-col justify-between rounded-2xl border bg-white p-5 transition hover:shadow-md ${
                   bdayToday
-                    ? "border-pink-300 ring-2 ring-pink-500/15 dark:border-pink-500/40"
-                    : "border-gray-200 dark:border-gray-800"
+                    ? "border-pink-300 ring-2 ring-pink-500/15"
+                    : "border-gray-200"
                 }`}
               >
                 <div>
                   {/* Header Card */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-sm font-bold text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-sm font-bold text-brand-600">
                         {client.first_name.charAt(0).toUpperCase()}
                         {client.last_name.charAt(0).toUpperCase()}
                       </div>
                       <div>
-                        <h3 className="font-semibold text-gray-900 dark:text-white">
+                        <h3 className="font-semibold text-gray-900">
                           {client.first_name} {client.last_name}
                         </h3>
-                        <p className="text-xs text-gray-500 dark:text-gray-400">
+                        <p className="text-xs text-gray-500">
                           Né(e) le {formatBirthDate(client.birth_date)}
                         </p>
                       </div>
@@ -435,8 +435,8 @@ export default function LoyaltyClientsPage() {
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                         client.status === "active"
-                          ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400"
-                          : "bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400"
+                          ? "bg-emerald-50 text-emerald-700"
+                          : "bg-amber-50 text-amber-700"
                       }`}
                     >
                       {client.status === "active" ? "Actif" : "En attente"}
@@ -446,19 +446,19 @@ export default function LoyaltyClientsPage() {
                   {/* Badges Anniversaire / Cadeau prêt */}
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {bdayToday && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-pink-100 px-2.5 py-1 text-xs font-semibold text-pink-700 dark:bg-pink-500/20 dark:text-pink-300">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-pink-100 px-2.5 py-1 text-xs font-semibold text-pink-700">
                         <Cake className="h-3.5 w-3.5" />
                         Anniversaire aujourd&apos;hui !
                       </span>
                     )}
                     {bdayToday && sentThisYear && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[11px] font-medium text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[11px] font-medium text-emerald-700">
                         <Check className="h-3 w-3" />
                         Vœu envoyé
                       </span>
                     )}
                     {giftReady && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800">
                         <Gift className="h-3.5 w-3.5" />
                         Cadeau disponible !
                       </span>
@@ -466,25 +466,25 @@ export default function LoyaltyClientsPage() {
                   </div>
 
                   {/* Contact */}
-                  <div className="mt-3 space-y-1 text-xs text-gray-500 dark:text-gray-400">
+                  <div className="mt-3 space-y-1 text-xs text-gray-500">
                     {client.phone && <p>Tél : {client.phone}</p>}
                     {client.email && <p className="truncate">Email : {client.email}</p>}
                     <p className="font-mono text-[11px] text-gray-400">Code : {client.qr_token}</p>
                   </div>
 
                   {/* Progression tampons */}
-                  <div className="mt-4 rounded-xl bg-gray-50 p-3 dark:bg-gray-800/60">
+                  <div className="mt-4 rounded-xl bg-gray-50 p-3">
                     <div className="mb-1.5 flex items-center justify-between text-xs">
-                      <span className="font-medium text-gray-700 dark:text-gray-200">
+                      <span className="font-medium text-gray-700">
                         {client.stamps_count} / {stampsRequired} tampons
                       </span>
-                      <span className="text-gray-500 dark:text-gray-400">
+                      <span className="text-gray-500">
                         🎁 {client.gifts_count} cadeau(x)
                       </span>
                     </div>
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700">
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-gray-200">
                       <div
-                        className="h-full rounded-full bg-brand-500 transition-all"
+                        className="h-full rounded-full bg-brand-600 transition-all"
                         style={{ width: `${progress}%` }}
                       />
                     </div>
@@ -492,7 +492,7 @@ export default function LoyaltyClientsPage() {
                 </div>
 
                 {/* Actions rapides */}
-                <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-gray-100 pt-3 dark:border-gray-800">
+                <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-gray-100 pt-3">
                   {client.status === "pending" ? (
                     <button
                       type="button"
@@ -507,7 +507,7 @@ export default function LoyaltyClientsPage() {
                       type="button"
                       disabled={busy}
                       onClick={() => handleStampAction(client.id, "add_stamp")}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand-500 px-3 py-2 text-xs font-medium text-white transition hover:bg-brand-600 disabled:opacity-60"
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-3 py-2 text-xs font-medium text-white transition hover:bg-brand-700 disabled:opacity-60"
                     >
                       {busy ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -521,7 +521,7 @@ export default function LoyaltyClientsPage() {
                   <button
                     type="button"
                     onClick={() => openProfile(client)}
-                    className="rounded-xl border border-gray-200 px-3 py-2 text-xs font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
+                    className="rounded-xl border border-gray-200 px-3 py-2 text-xs font-medium text-gray-700 transition hover:bg-gray-50"
                   >
                     Profil
                   </button>
@@ -538,7 +538,7 @@ export default function LoyaltyClientsPage() {
                       <button
                         type="button"
                         onClick={() => setConfirmDeleteId(null)}
-                        className="rounded-xl border border-gray-200 px-2 py-2 text-xs text-gray-500 dark:border-gray-700"
+                        className="rounded-xl border border-gray-200 px-2 py-2 text-xs text-gray-500"
                       >
                         Annuler
                       </button>
@@ -548,7 +548,7 @@ export default function LoyaltyClientsPage() {
                       type="button"
                       onClick={() => setConfirmDeleteId(client.id)}
                       aria-label="Supprimer le client"
-                      className="rounded-xl border border-error-200 p-2 text-error-600 transition hover:bg-error-50 dark:border-error-500/30 dark:text-error-400 dark:hover:bg-error-500/10"
+                      className="rounded-xl border border-error-200 p-2 text-error-600 transition hover:bg-error-50"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -563,15 +563,15 @@ export default function LoyaltyClientsPage() {
       {/* Modal Ajouter un client */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-xl dark:border-gray-800 dark:bg-gray-900">
+          <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+              <h2 className="text-lg font-semibold text-gray-900">
                 Nouveau client fidélité
               </h2>
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="rounded-lg p-1 text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
+                className="rounded-lg p-1 text-gray-400 hover:bg-gray-100"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -580,7 +580,7 @@ export default function LoyaltyClientsPage() {
             <form onSubmit={handleCreateClient} className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-gray-700 dark:text-gray-300">
+                  <label className="mb-1.5 block text-xs font-medium text-gray-700">
                     Prénom *
                   </label>
                   <input
@@ -588,11 +588,11 @@ export default function LoyaltyClientsPage() {
                     value={addFirstName}
                     onChange={(e) => setAddFirstName(e.target.value)}
                     placeholder="Marie"
-                    className="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+                    className="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-gray-700 dark:text-gray-300">
+                  <label className="mb-1.5 block text-xs font-medium text-gray-700">
                     Nom *
                   </label>
                   <input
@@ -600,13 +600,13 @@ export default function LoyaltyClientsPage() {
                     value={addLastName}
                     onChange={(e) => setAddLastName(e.target.value)}
                     placeholder="Jean"
-                    className="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+                    className="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-gray-700 dark:text-gray-300">
+                <label className="mb-1.5 block text-xs font-medium text-gray-700">
                   Date de naissance *
                 </label>
                 <input
@@ -614,24 +614,24 @@ export default function LoyaltyClientsPage() {
                   type="date"
                   value={addBirthDate}
                   onChange={(e) => setAddBirthDate(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+                  className="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm"
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-gray-700 dark:text-gray-300">
+                <label className="mb-1.5 block text-xs font-medium text-gray-700">
                   Téléphone / WhatsApp (optionnel)
                 </label>
                 <input
                   value={addPhone}
                   onChange={(e) => setAddPhone(e.target.value)}
                   placeholder="+509 ..."
-                  className="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+                  className="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm"
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-gray-700 dark:text-gray-300">
+                <label className="mb-1.5 block text-xs font-medium text-gray-700">
                   Email (optionnel, pour envoi auto anniversaire)
                 </label>
                 <input
@@ -639,12 +639,12 @@ export default function LoyaltyClientsPage() {
                   value={addEmail}
                   onChange={(e) => setAddEmail(e.target.value)}
                   placeholder="client@exemple.com"
-                  className="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+                  className="h-10 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm"
                 />
               </div>
 
               {addError && (
-                <div className="rounded-xl bg-error-50 p-3 text-xs text-error-600 dark:bg-error-500/10 dark:text-error-400">
+                <div className="rounded-xl bg-error-50 p-3 text-xs text-error-600">
                   {addError}
                 </div>
               )}
@@ -653,14 +653,14 @@ export default function LoyaltyClientsPage() {
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="rounded-xl border border-gray-200 px-4 py-2 text-sm font-medium text-gray-600 dark:border-gray-700 dark:text-gray-300"
+                  className="rounded-xl border border-gray-200 px-4 py-2 text-sm font-medium text-gray-600"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
                   disabled={addSubmitting}
-                  className="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-4 py-2 text-sm font-medium text-white hover:bg-brand-600 disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-60"
                 >
                   {addSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   Enregistrer
@@ -674,27 +674,27 @@ export default function LoyaltyClientsPage() {
       {/* Modal Profil Client détaillé (format Card) */}
       {selectedClient && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl dark:border-gray-800 dark:bg-gray-900">
+          <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl">
             {/* Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-gray-100 pb-4 dark:border-gray-800">
+            <div className="flex items-start justify-between gap-4 border-b border-gray-100 pb-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-500 text-base font-bold text-white">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-600 text-base font-bold text-white">
                   {selectedClient.first_name.charAt(0).toUpperCase()}
                   {selectedClient.last_name.charAt(0).toUpperCase()}
                 </div>
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+                    <h2 className="text-xl font-bold text-gray-900">
                       {selectedClient.first_name} {selectedClient.last_name}
                     </h2>
                     {isClientBirthdayToday(selectedClient.birth_date) && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-pink-100 px-3 py-0.5 text-xs font-semibold text-pink-700 dark:bg-pink-500/20 dark:text-pink-300">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-pink-100 px-3 py-0.5 text-xs font-semibold text-pink-700">
                         <Cake className="h-3.5 w-3.5" />
                         Anniversaire aujourd&apos;hui !
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">
+                  <p className="text-xs text-gray-500">
                     Né(e) le {formatBirthDate(selectedClient.birth_date)} •{" "}
                     {selectedClient.phone || "Pas de tél"} •{" "}
                     {selectedClient.email || "Pas d'email"}
@@ -705,7 +705,7 @@ export default function LoyaltyClientsPage() {
               <button
                 type="button"
                 onClick={() => setSelectedClient(null)}
-                className="rounded-lg p-1.5 text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
+                className="rounded-lg p-1.5 text-gray-400 hover:bg-gray-100"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -715,12 +715,12 @@ export default function LoyaltyClientsPage() {
               {/* Colonne gauche: Tampons + Anniversaire + Historique */}
               <div className="space-y-5 md:col-span-2">
                 {/* Carte Tampons */}
-                <div className="rounded-2xl border border-gray-200 bg-gray-50 p-4 dark:border-gray-800 dark:bg-gray-950">
+                <div className="rounded-2xl border border-gray-200 bg-gray-50 p-4">
                   <div className="mb-3 flex items-center justify-between">
-                    <span className="text-sm font-semibold text-gray-900 dark:text-white">
+                    <span className="text-sm font-semibold text-gray-900">
                       Tampons : {selectedClient.stamps_count} / {stampsRequired}
                     </span>
-                    <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                    <span className="text-xs font-medium text-emerald-600">
                       🎁 {selectedClient.gifts_count} cadeau(x) reçu(s)
                     </span>
                   </div>
@@ -734,8 +734,8 @@ export default function LoyaltyClientsPage() {
                           key={idx}
                           className={`flex h-10 items-center justify-center rounded-xl border text-xs font-bold transition ${
                             filled
-                              ? "border-brand-500 bg-brand-500 text-white shadow-xs"
-                              : "border-dashed border-gray-300 bg-white text-gray-400 dark:border-gray-700 dark:bg-gray-900"
+                              ? "border-brand-500 bg-brand-600 text-white shadow-xs"
+                              : "border-dashed border-gray-300 bg-white text-gray-400"
                           }`}
                         >
                           {filled ? "✓" : idx + 1}
@@ -749,7 +749,7 @@ export default function LoyaltyClientsPage() {
                       type="button"
                       disabled={stampBusyId === selectedClient.id}
                       onClick={() => handleStampAction(selectedClient.id, "add_stamp")}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-brand-500 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-600 disabled:opacity-60"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
                     >
                       <Plus className="h-4 w-4" />
                       Mettre +1 Tampon
@@ -760,7 +760,7 @@ export default function LoyaltyClientsPage() {
                         stampBusyId === selectedClient.id || selectedClient.stamps_count <= 0
                       }
                       onClick={() => handleStampAction(selectedClient.id, "remove_stamp")}
-                      className="inline-flex items-center gap-1 rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-100 disabled:opacity-40 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200"
+                      className="inline-flex items-center gap-1 rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-100 disabled:opacity-40"
                     >
                       <Minus className="h-3.5 w-3.5" />
                       Retirer 1
@@ -783,19 +783,19 @@ export default function LoyaltyClientsPage() {
                 <div
                   className={`rounded-2xl border p-4 ${
                     isClientBirthdayToday(selectedClient.birth_date)
-                      ? "border-pink-300 bg-pink-50/70 dark:border-pink-500/30 dark:bg-pink-500/10"
-                      : "border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-950"
+                      ? "border-pink-300 bg-pink-50/70"
+                      : "border-gray-200 bg-white"
                   }`}
                 >
                   <div className="mb-2 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Cake className="h-4 w-4 text-pink-600 dark:text-pink-400" />
-                      <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
+                      <Cake className="h-4 w-4 text-pink-600" />
+                      <h3 className="text-sm font-semibold text-gray-900">
                         Message d&apos;anniversaire
                       </h3>
                     </div>
                     {selectedClient.last_birthday_sent_year === currentYear && (
-                      <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                      <span className="text-[11px] font-medium text-emerald-600">
                         ✓ Envoyé en {currentYear}
                       </span>
                     )}
@@ -805,7 +805,7 @@ export default function LoyaltyClientsPage() {
                     rows={3}
                     value={birthdayDraft}
                     onChange={(e) => setBirthdayDraft(e.target.value)}
-                    className="w-full rounded-xl border border-gray-300 bg-white p-3 text-xs text-gray-900 outline-hidden focus:border-brand-400 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
+                    className="w-full rounded-xl border border-gray-300 bg-white p-3 text-xs text-gray-900 outline-hidden focus:border-brand-400"
                   />
 
                   <div className="mt-3 flex flex-wrap gap-2">
@@ -844,7 +844,7 @@ export default function LoyaltyClientsPage() {
                   </div>
 
                   {birthdayFeedback && (
-                    <p className="mt-2 text-xs font-medium text-gray-700 dark:text-gray-200">
+                    <p className="mt-2 text-xs font-medium text-gray-700">
                       {birthdayFeedback}
                     </p>
                   )}
@@ -852,7 +852,7 @@ export default function LoyaltyClientsPage() {
 
                 {/* Historique des tampons */}
                 <div>
-                  <h3 className="mb-2 text-sm font-semibold text-gray-900 dark:text-white">
+                  <h3 className="mb-2 text-sm font-semibold text-gray-900">
                     Historique des tampons
                   </h3>
                   {profileLoading ? (
@@ -864,9 +864,9 @@ export default function LoyaltyClientsPage() {
                       {profileStamps.map((s) => (
                         <div
                           key={s.id}
-                          className="flex items-center justify-between rounded-xl border border-gray-100 px-3 py-2 text-xs dark:border-gray-800"
+                          className="flex items-center justify-between rounded-xl border border-gray-100 px-3 py-2 text-xs"
                         >
-                          <span className="font-medium text-gray-800 dark:text-gray-200">
+                          <span className="font-medium text-gray-800">
                             {s.type === "gift_redeemed" ? "🎁 Cadeau remis" : "✓ +1 Tampon"}
                             {s.added_by ? ` (${s.added_by})` : ""}
                           </span>
@@ -879,7 +879,7 @@ export default function LoyaltyClientsPage() {
               </div>
 
               {/* Colonne droite: QR Code Carte Digitale + Suppression */}
-              <div className="flex flex-col items-center justify-between rounded-2xl border border-gray-200 bg-gray-50 p-4 text-center dark:border-gray-800 dark:bg-gray-950">
+              <div className="flex flex-col items-center justify-between rounded-2xl border border-gray-200 bg-gray-50 p-4 text-center">
                 <div className="w-full">
                   <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-gray-500">
                     Carte Digitale Client
@@ -899,7 +899,7 @@ export default function LoyaltyClientsPage() {
                       setCopiedCardLink(true);
                       setTimeout(() => setCopiedCardLink(false), 2000);
                     }}
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-100"
                   >
                     <Copy className="h-3.5 w-3.5" />
                     {copiedCardLink ? "Lien copié !" : "Copier lien carte"}
@@ -908,7 +908,7 @@ export default function LoyaltyClientsPage() {
                     href={`/fidelite/carte/${selectedClient.qr_token}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-gray-900 px-3 py-2 text-xs font-medium text-white hover:bg-gray-800 dark:bg-white dark:text-gray-900"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand-100 px-3 py-2 text-xs font-medium text-brand-800 hover:bg-brand-200"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
                     Voir sa carte
@@ -916,7 +916,7 @@ export default function LoyaltyClientsPage() {
                   <button
                     type="button"
                     onClick={() => handleDeleteClient(selectedClient.id)}
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-error-200 px-3 py-2 text-xs font-medium text-error-600 hover:bg-error-50 dark:border-error-500/30 dark:text-error-400"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-error-200 px-3 py-2 text-xs font-medium text-error-600 hover:bg-error-50"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Supprimer ce client

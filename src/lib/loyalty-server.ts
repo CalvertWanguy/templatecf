@@ -2,7 +2,7 @@ import crypto from "crypto";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import type { LoyaltySettings } from "@/types/loyalty";
 
-export const BRAND_NAME = process.env.NEXT_PUBLIC_BRAND_NAME || "FideliCard";
+export const BRAND_NAME = process.env.NEXT_PUBLIC_BRAND_NAME || "Nom Entreprise";
 
 export const DEFAULT_LOYALTY_SETTINGS: LoyaltySettings = {
   id: "default",

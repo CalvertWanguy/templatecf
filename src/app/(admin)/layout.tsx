@@ -1,3 +1,4 @@
+import BrandLogo from "@/components/common/BrandLogo";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getAdmin } from "@/lib/admin-session";
@@ -11,8 +12,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <>
       <header className="border-b border-gray-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4">
-          <Link href="/carte-fidelite" className="font-bold text-brand-700">
-            {process.env.NEXT_PUBLIC_BRAND_NAME || "FideliCard"} · Administration
+          <Link href="/carte-fidelite" aria-label="Tableau de bord">
+            <BrandLogo compact />
           </Link>
           <div className="flex items-center gap-4 text-sm">
             <Link href="/fidelite/carte" className="text-gray-600 hover:text-brand-700">Espace client</Link>

@@ -31,7 +31,7 @@ const formatDateOnly = (value?: string | null) => {
   return new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium" }).format(new Date(value));
 };
 
-const brandName = process.env.NEXT_PUBLIC_BRAND_NAME || "FideliCard";
+const brandName = process.env.NEXT_PUBLIC_BRAND_NAME || "Nom Entreprise";
 
 export default function LoyaltyDashboardPage() {
   const [data, setData] = useState<LoyaltyDashboardData | null>(null);
@@ -64,10 +64,10 @@ export default function LoyaltyDashboardPage() {
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold text-gray-900 dark:text-white">
+          <h1 className="text-xl font-semibold text-gray-900">
             Programme Carte Fidélité {brandName}
           </h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+          <p className="text-sm text-gray-500">
             Vue d&apos;ensemble des membres, derniers tampons, cadeaux offerts et anniversaires.
           </p>
         </div>
@@ -76,7 +76,7 @@ export default function LoyaltyDashboardPage() {
           type="button"
           onClick={loadDashboard}
           disabled={loading}
-          className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
+          className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
         >
           <RefreshCcw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
           Actualiser
@@ -84,35 +84,35 @@ export default function LoyaltyDashboardPage() {
       </div>
 
       {error && (
-        <div className="mb-6 rounded-xl border border-error-200 bg-error-50 p-4 text-sm text-error-700 dark:border-error-500/30 dark:bg-error-500/10 dark:text-error-400">
+        <div className="mb-6 rounded-xl border border-error-200 bg-error-50 p-4 text-sm text-error-700">
           {error}
         </div>
       )}
 
       {loading && !data ? (
-        <div className="flex h-56 items-center justify-center rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
+        <div className="flex h-56 items-center justify-center rounded-2xl border border-gray-200 bg-white">
           <Loader2 className="h-7 w-7 animate-spin text-brand-500" />
         </div>
       ) : data ? (
         <div className="space-y-6">
           {/* KPIs */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <div className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900">
+            <div className="rounded-2xl border border-gray-200 bg-white p-5">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-gray-500 dark:text-gray-400">
+                <span className="text-sm font-medium text-gray-500">
                   Clients avec carte
                 </span>
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
                   <Users className="h-5 w-5" />
                 </span>
               </div>
-              <p className="mt-3 text-3xl font-bold text-gray-900 dark:text-white">
+              <p className="mt-3 text-3xl font-bold text-gray-900">
                 {data.totalClients}
               </p>
               {data.pendingClients > 0 ? (
                 <Link
                   href="/carte-fidelite/clients?status=pending"
-                  className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-amber-600 hover:underline dark:text-amber-400"
+                  className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-amber-600 hover:underline"
                 >
                   <Clock className="h-3.5 w-3.5" />
                   {data.pendingClients} demande(s) en attente
@@ -122,16 +122,16 @@ export default function LoyaltyDashboardPage() {
               )}
             </div>
 
-            <div className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900">
+            <div className="rounded-2xl border border-gray-200 bg-white p-5">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-gray-500 dark:text-gray-400">
+                <span className="text-sm font-medium text-gray-500">
                   Tampons attribués
                 </span>
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
                   <Stamp className="h-5 w-5" />
                 </span>
               </div>
-              <p className="mt-3 text-3xl font-bold text-gray-900 dark:text-white">
+              <p className="mt-3 text-3xl font-bold text-gray-900">
                 {data.totalStamps}
               </p>
               <p className="mt-2 text-xs text-gray-400">
@@ -139,31 +139,31 @@ export default function LoyaltyDashboardPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900">
+            <div className="rounded-2xl border border-gray-200 bg-white p-5">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-gray-500 dark:text-gray-400">
+                <span className="text-sm font-medium text-gray-500">
                   Cadeaux offerts
                 </span>
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
                   <Gift className="h-5 w-5" />
                 </span>
               </div>
-              <p className="mt-3 text-3xl font-bold text-gray-900 dark:text-white">
+              <p className="mt-3 text-3xl font-bold text-gray-900">
                 {data.totalGifts}
               </p>
               <p className="mt-2 text-xs text-gray-400">Récompenses validées</p>
             </div>
 
-            <div className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900">
+            <div className="rounded-2xl border border-gray-200 bg-white p-5">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-gray-500 dark:text-gray-400">
+                <span className="text-sm font-medium text-gray-500">
                   Anniversaires aujourd&apos;hui
                 </span>
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-pink-50 text-pink-600 dark:bg-pink-500/15 dark:text-pink-400">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-pink-50 text-pink-600">
                   <Cake className="h-5 w-5" />
                 </span>
               </div>
-              <p className="mt-3 text-3xl font-bold text-gray-900 dark:text-white">
+              <p className="mt-3 text-3xl font-bold text-gray-900">
                 {data.todayBirthdays.length}
               </p>
               <p className="mt-2 text-xs text-gray-400">
@@ -176,15 +176,15 @@ export default function LoyaltyDashboardPage() {
 
           {/* Anniversaires du jour */}
           {data.todayBirthdays.length > 0 && (
-            <div className="rounded-2xl border border-pink-200 bg-pink-50/70 p-5 dark:border-pink-500/30 dark:bg-pink-500/10">
+            <div className="rounded-2xl border border-pink-200 bg-pink-50/70 p-5">
               <div className="mb-3 flex items-center justify-between">
-                <div className="flex items-center gap-2 text-pink-700 dark:text-pink-300">
+                <div className="flex items-center gap-2 text-pink-700">
                   <Cake className="h-5 w-5" />
                   <h2 className="font-semibold">Anniversaires du jour</h2>
                 </div>
                 <Link
                   href="/carte-fidelite/clients?birthday=today"
-                  className="text-xs font-medium text-pink-700 underline dark:text-pink-300"
+                  className="text-xs font-medium text-pink-700 underline"
                 >
                   Voir dans Clients
                 </Link>
@@ -194,17 +194,17 @@ export default function LoyaltyDashboardPage() {
                   <Link
                     key={client.id}
                     href={`/carte-fidelite/clients?open=${client.id}`}
-                    className="flex items-center justify-between rounded-xl border border-pink-200 bg-white p-3.5 transition hover:border-pink-400 dark:border-pink-500/20 dark:bg-gray-900"
+                    className="flex items-center justify-between rounded-xl border border-pink-200 bg-white p-3.5 transition hover:border-pink-400"
                   >
                     <div>
-                      <p className="font-medium text-gray-900 dark:text-white">
+                      <p className="font-medium text-gray-900">
                         {client.first_name} {client.last_name}
                       </p>
-                      <p className="text-xs text-gray-500 dark:text-gray-400">
+                      <p className="text-xs text-gray-500">
                         {client.email || client.phone || "Sans contact"}
                       </p>
                     </div>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-pink-100 px-2.5 py-1 text-xs font-medium text-pink-700 dark:bg-pink-500/20 dark:text-pink-300">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-pink-100 px-2.5 py-1 text-xs font-medium text-pink-700">
                       <Sparkles className="h-3.5 w-3.5" />
                       Souhaiter
                     </span>
@@ -217,17 +217,17 @@ export default function LoyaltyDashboardPage() {
           {/* Derniers inscrits + Derniers tampons */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {/* Derniers inscrits */}
-            <div className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900">
+            <div className="rounded-2xl border border-gray-200 bg-white p-5">
               <div className="mb-4 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <UserCheck className="h-5 w-5 text-brand-500" />
-                  <h2 className="text-base font-semibold text-gray-900 dark:text-white">
+                  <h2 className="text-base font-semibold text-gray-900">
                     Derniers inscrits
                   </h2>
                 </div>
                 <Link
                   href="/carte-fidelite/clients"
-                  className="text-xs font-medium text-brand-600 hover:underline dark:text-brand-400"
+                  className="text-xs font-medium text-brand-600 hover:underline"
                 >
                   Tous les clients
                 </Link>
@@ -243,13 +243,13 @@ export default function LoyaltyDashboardPage() {
                     <Link
                       key={client.id}
                       href={`/carte-fidelite/clients?open=${client.id}`}
-                      className="flex items-center justify-between rounded-xl border border-gray-100 p-3 transition hover:bg-gray-50 dark:border-gray-800 dark:hover:bg-gray-800/60"
+                      className="flex items-center justify-between rounded-xl border border-gray-100 p-3 transition hover:bg-gray-50"
                     >
                       <div>
-                        <p className="font-medium text-gray-900 dark:text-white">
+                        <p className="font-medium text-gray-900">
                           {client.first_name} {client.last_name}
                         </p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400">
+                        <p className="text-xs text-gray-500">
                           Inscrit le {formatDateOnly(client.created_at)} •{" "}
                           {client.stamps_count}/{data.settings.stamps_required} tampons
                         </p>
@@ -257,8 +257,8 @@ export default function LoyaltyDashboardPage() {
                       <span
                         className={`rounded-full px-2.5 py-1 text-xs font-medium ${
                           client.status === "active"
-                            ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400"
-                            : "bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400"
+                            ? "bg-emerald-50 text-emerald-700"
+                            : "bg-amber-50 text-amber-700"
                         }`}
                       >
                         {client.status === "active" ? "Actif" : "En attente"}
@@ -270,11 +270,11 @@ export default function LoyaltyDashboardPage() {
             </div>
 
             {/* Derniers tampons / cadeaux */}
-            <div className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900">
+            <div className="rounded-2xl border border-gray-200 bg-white p-5">
               <div className="mb-4 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Award className="h-5 w-5 text-brand-500" />
-                  <h2 className="text-base font-semibold text-gray-900 dark:text-white">
+                  <h2 className="text-base font-semibold text-gray-900">
                     Derniers tampons & cadeaux
                   </h2>
                 </div>
@@ -289,13 +289,13 @@ export default function LoyaltyDashboardPage() {
                   {data.recentStamps.map((stamp) => (
                     <div
                       key={stamp.id}
-                      className="flex items-center justify-between rounded-xl border border-gray-100 p-3 dark:border-gray-800"
+                      className="flex items-center justify-between rounded-xl border border-gray-100 p-3"
                     >
                       <div>
-                        <p className="font-medium text-gray-900 dark:text-white">
+                        <p className="font-medium text-gray-900">
                           {stamp.first_name} {stamp.last_name}
                         </p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400">
+                        <p className="text-xs text-gray-500">
                           {formatDateTime(stamp.created_at)}
                           {stamp.added_by ? ` • par ${stamp.added_by}` : ""}
                         </p>
@@ -303,8 +303,8 @@ export default function LoyaltyDashboardPage() {
                       <span
                         className={`rounded-full px-2.5 py-1 text-xs font-medium ${
                           stamp.type === "gift_redeemed"
-                            ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400"
-                            : "bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-400"
+                            ? "bg-emerald-50 text-emerald-700"
+                            : "bg-brand-50 text-brand-700"
                         }`}
                       >
                         {stamp.type === "gift_redeemed" ? "🎁 Cadeau remis" : "+1 Tampon"}

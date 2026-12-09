@@ -1,7 +1,7 @@
 "use client";
 
 import { Eye, EyeOff } from "lucide-react";
-import Image from "next/image";
+import BrandLogo from "@/components/common/BrandLogo";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
@@ -37,7 +37,7 @@ export default function LoginPage() {
   return (
     <main className="grid min-h-dvh place-items-center bg-brand-50 px-4 py-10">
       <section className="w-full max-w-sm rounded-3xl border border-brand-100 bg-white p-7 shadow-sm">
-        <Image src="/images/logo.svg" alt={process.env.NEXT_PUBLIC_BRAND_NAME || "FideliCard"} width={64} height={64} priority />
+        <BrandLogo />
         <h1 className="mt-5 text-2xl font-bold">Connexion au CMS</h1>
         <form onSubmit={submit} className="mt-6 grid gap-4">
           <label className="grid gap-2 text-sm font-medium">

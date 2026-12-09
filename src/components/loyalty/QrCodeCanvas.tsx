@@ -47,7 +47,7 @@ export default function QrCodeCanvas({
     return (
       <div
         style={{ width: size, height: size }}
-        className="flex items-center justify-center rounded-xl border border-dashed border-gray-300 bg-gray-50 text-xs text-gray-400 dark:border-gray-700 dark:bg-gray-800"
+        className="flex items-center justify-center rounded-xl border border-dashed border-gray-300 bg-gray-50 text-xs text-gray-400"
       >
         QR...
       </div>
@@ -56,7 +56,7 @@ export default function QrCodeCanvas({
 
   return (
     <div className="flex flex-col items-center gap-2">
-      <div className="rounded-2xl border border-gray-200 bg-white p-2.5 shadow-xs dark:border-gray-700">
+      <div className="rounded-2xl border border-gray-200 bg-white p-2.5 shadow-xs">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={dataUrl}
@@ -66,12 +66,12 @@ export default function QrCodeCanvas({
           className="block rounded-lg"
         />
       </div>
-      {label && <p className="text-center text-xs text-gray-500 dark:text-gray-400">{label}</p>}
+      {label && <p className="text-center text-xs text-gray-500">{label}</p>}
       {downloadFileName && (
         <a
           href={dataUrl}
           download={downloadFileName}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-50"
         >
           <Download className="h-3.5 w-3.5" />
           Télécharger le QR Code
