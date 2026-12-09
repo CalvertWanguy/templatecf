@@ -1,5 +1,6 @@
 "use client";
 
+import { formatManualCardCode } from "@/lib/manual-card-code";
 import QrCodeCanvas from "@/components/loyalty/QrCodeCanvas";
 import type { LoyaltyClient, LoyaltySettings, LoyaltyStamp } from "@/types/loyalty";
 import {
@@ -169,6 +170,7 @@ export default function DigitalLoyaltyCardPage() {
 
   const { client, settings, stamps, birthdayToday, birthdayMessage } = data;
   const stampsRequired = settings.stamps_required || 10;
+  const manualCode = formatManualCardCode(client.qr_token);
   const cardUrl = origin ? `${origin}/fidelite/carte/${client.qr_token}` : "";
 
   return (
@@ -270,8 +272,14 @@ export default function DigitalLoyaltyCardPage() {
               <QrCodeCanvas
                 value={cardUrl || client.qr_token}
                 size={165}
-                label={`Présentez ce code en caisse : ${client.qr_token}`}
+                label="Présentez ce QR code en caisse"
               />
+              {manualCode && (
+                <div className="mt-4 w-full rounded-xl border border-brand-100 bg-brand-50 px-3 py-2 text-center">
+                  <p className="text-xs font-medium text-brand-800">Code à saisir manuellement</p>
+                  <p className="mt-1 font-mono text-sm font-semibold tracking-wide text-brand-900">{manualCode}</p>
+                </div>
+              )}
             </div>
 
             {/* PWA Install + Notifications */}

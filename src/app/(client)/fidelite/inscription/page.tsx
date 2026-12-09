@@ -1,6 +1,7 @@
 "use client";
 
 import { CheckCircle2, Clock, Loader2 } from "lucide-react";
+import { parseManualCardCode } from "@/lib/manual-card-code";
 import BrandLogo from "@/components/common/BrandLogo";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -89,6 +90,8 @@ export default function LoyaltyRegistrationPage() {
     }
   };
 
+  const usingManualCode = Boolean(parseManualCardCode(lookupIdentifier) && !firstName && !lastName);
+
   return (
     <div className="min-h-dvh bg-gradient-to-b from-brand-50 to-[#fffaf5] px-4 py-10">
       <div className="mx-auto max-w-md rounded-3xl border border-brand-100 bg-white p-6 shadow-sm sm:p-8">
@@ -99,7 +102,7 @@ export default function LoyaltyRegistrationPage() {
           </h1>
           {mode === "lookup" && (
             <p className="mt-1 text-sm text-gray-600">
-              Entrez votre code carte, email, téléphone ou votre nom et date de naissance.
+              Saisissez votre code manuel et votre date de naissance, ou retrouvez votre carte avec votre identité.
             </p>
           )}
         </div>
@@ -158,19 +161,21 @@ export default function LoyaltyRegistrationPage() {
           <form onSubmit={handleLookup} className="space-y-4">
             <div>
               <label className="mb-1.5 block text-xs font-medium text-gray-700">
-                Code carte (CF-…) ou contact de la carte
+                Code de la carte ou contact
               </label>
               <input
                 value={lookupIdentifier}
                 onChange={(e) => setLookupIdentifier(e.target.value)}
-                placeholder="Ex. CF-… ou votre adresse e-mail"
+                placeholder="Ex. 3AF7-B366-5EA6"
+                autoCapitalize="characters"
+                spellCheck={false}
                 className="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-900 outline-hidden focus:border-brand-400"
               />
             </div>
 
             <div className="relative flex items-center py-1">
               <div className="flex-grow border-t border-gray-200" />
-              <span className="mx-3 text-[11px] uppercase text-gray-400">Identité requise si vous utilisez un contact</span>
+              <span className="mx-3 text-[11px] uppercase text-gray-400">Prénom et nom si vous utilisez un contact</span>
               <div className="flex-grow border-t border-gray-200" />
             </div>
 
@@ -205,6 +210,7 @@ export default function LoyaltyRegistrationPage() {
               </label>
               <input
                 type="date"
+                required={usingManualCode}
                 value={birthDate}
                 onChange={(e) => setBirthDate(e.target.value)}
                 className="h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-900 outline-hidden focus:border-brand-400"

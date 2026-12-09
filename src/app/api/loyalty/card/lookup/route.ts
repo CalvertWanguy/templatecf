@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { parseManualCardCode } from "@/lib/manual-card-code";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
 export const dynamic = "force-dynamic";
@@ -18,7 +19,23 @@ export async function POST(request: NextRequest) {
       if (data) return NextResponse.json(data);
     }
 
-    if (firstName && lastName && /^\d{4}-\d{2}-\d{2}$/.test(birthDate)
+    const manualCode = parseManualCardCode(identifier);
+    const hasBirthDate = /^\d{4}-\d{2}-\d{2}$/.test(birthDate);
+    if (manualCode && hasBirthDate) {
+      const suffixLength = manualCode.length === 12 ? 20 : 0;
+      const { data, error } = await getSupabaseAdmin().from("loyalty_clients")
+        .select("qr_token")
+        .like("qr_token", `CF-${manualCode}${"_".repeat(suffixLength)}`)
+        .eq("birth_date", birthDate)
+        .limit(2);
+      if (error) throw error;
+      if (data.length === 1) return NextResponse.json(data[0]);
+    }
+    if (manualCode && !birthDate && !firstName && !lastName) {
+      return NextResponse.json({ error: "Ajoutez votre date de naissance avec le code manuel." }, { status: 400 });
+    }
+
+    if (firstName && lastName && hasBirthDate
       && !/[%_*\\]/.test(firstName + lastName + identifier)) {
       const { data, error } = await getSupabaseAdmin().from("loyalty_clients")
         .select("qr_token, email, phone")

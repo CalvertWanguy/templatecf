@@ -1,6 +1,7 @@
 "use client";
 
 import PageBreadCrumb from "@/components/common/PageBreadCrumb";
+import { formatManualCardCode, parseManualCardCode } from "@/lib/manual-card-code";
 import QrCodeCanvas from "@/components/loyalty/QrCodeCanvas";
 import type { LoyaltyClient, LoyaltySettings, LoyaltyStamp } from "@/types/loyalty";
 import {
@@ -153,6 +154,7 @@ export default function LoyaltyClientsPage() {
 
   const filteredClients = useMemo(() => {
     const q = search.trim().toLowerCase();
+    const manualSearch = parseManualCardCode(q);
     return clients.filter((c) => {
       if (filter === "active" && c.status !== "active") return false;
       if (filter === "pending" && c.status !== "pending") return false;
@@ -164,7 +166,8 @@ export default function LoyaltyClientsPage() {
         fullName.includes(q) ||
         (c.phone || "").toLowerCase().includes(q) ||
         (c.email || "").toLowerCase().includes(q) ||
-        c.qr_token.toLowerCase().includes(q)
+        c.qr_token.toLowerCase().includes(q) ||
+        Boolean(manualSearch && parseManualCardCode(formatManualCardCode(c.qr_token) ?? "") === manualSearch)
       );
     });
   }, [clients, search, filter]);
@@ -467,7 +470,7 @@ export default function LoyaltyClientsPage() {
                   <div className="mt-3 space-y-1 text-xs text-gray-500">
                     {client.phone && <p>Tél : {client.phone}</p>}
                     {client.email && <p className="truncate">Email : {client.email}</p>}
-                    <p className="font-mono text-[11px] text-gray-400">Code : {client.qr_token}</p>
+                    <p className="font-mono text-xs text-gray-600">Code : {formatManualCardCode(client.qr_token) ?? client.qr_token}</p>
                   </div>
 
                   {/* Progression tampons */}
@@ -887,8 +890,11 @@ export default function LoyaltyClientsPage() {
                   <QrCodeCanvas
                     value={selectedCardUrl}
                     size={160}
-                    label={selectedClient.qr_token}
+                    label="Scanner la carte client"
                   />
+                  <p className="mt-3 rounded-lg bg-brand-50 px-2 py-2 text-xs text-brand-900">
+                    Code manuel <strong className="block font-mono text-sm">{formatManualCardCode(selectedClient.qr_token) ?? selectedClient.qr_token}</strong>
+                  </p>
                 </div>
 
                 <div className="mt-4 w-full space-y-2">
